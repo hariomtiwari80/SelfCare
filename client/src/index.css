@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest-primary: #2d5a27;
+  --forest-light: #4d8a32;
+  --earth: #a87040;
+  --cream: #faf8f4;
+  --mist: #f0ede8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  color: #1a3317;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Leaf texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 80%, rgba(45,90,39,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(77,138,50,0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Page transitions */
+.page-enter {
+  animation: pageIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(45,90,39,0.12);
+}
+
+/* Organic button */
+.btn-primary {
+  background: linear-gradient(135deg, #3a6e25 0%, #2d5a27 100%);
+  color: #faf8f4;
+  border: none;
+  border-radius: 100px;
+  padding: 14px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.2s;
+}
+.btn-primary:hover::after { background: rgba(255,255,255,0.08); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled {
+  background: #cddac9;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #2d5a27;
+  border: 1.5px solid #96c280;
+  border-radius: 100px;
+  padding: 13px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-secondary:hover {
+  background: #f2f7f0;
+  border-color: #2d5a27;
+}
+
+/* Input styling */
+.input-eco {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid #cddac9;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: #1a3317;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-eco:focus {
+  border-color: #4d8a32;
+  box-shadow: 0 0 0 3px rgba(77,138,50,0.12);
+}
+.input-eco::placeholder { color: #a9c0a3; }
+
+/* Status badges */
+.badge-pending  { background: #fef3c7; color: #92400e; }
+.badge-active   { background: #e0edd9; color: #2d5a27; }
+.badge-complete { background: #cddac9; color: #254a20; }
+.badge-syncing  { background: #e4d4bc; color: #6e4425; }
+.badge-offline  { background: #f2ebe0; color: #8c5a30; }
+
+/* Leaf decoration */
+.leaf-accent::before {
+  content: '🌿';
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+/* Sync pulse animation */
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.syncing { animation: syncPulse 1.5s ease-in-out infinite; }
+
+/* Slide up animation for cards */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.slide-up { animation: slideUp 0.4s cubic-bezier(0.22,1,0.36,1) both; }
+.slide-up-1 { animation-delay: 0.05s; }
+.slide-up-2 { animation-delay: 0.1s; }
+.slide-up-3 { animation-delay: 0.15s; }
+.slide-up-4 { animation-delay: 0.2s; }
+
+/* Bottom nav safe area */
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 12px);
+}
+
+/* Offline banner */
+.offline-banner {
+  background: linear-gradient(90deg, #6e4425, #8c5a30);
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, #4d8a32, #6aa64d);
+  border-radius: 100px;
+  height: 6px;
+  transition: width 0.4s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cddac9; border-radius: 100px; }
+
+/* Focus ring */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #4d8a32;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
